@@ -12,13 +12,13 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource/inter": "^5.3.0",
-    "@lucide/astro": "^1.82.0",
+    "@lucide/astro": "^1.84.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.13",
-    "mermaid": "^12.3.0",
+    "mermaid": "^12.4.0",
     "pdfmake": "^0.3.15",
-    "satori": "^0.63.2",
-    "sharp": "^0.35.5"
+    "satori": "^0.64.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
