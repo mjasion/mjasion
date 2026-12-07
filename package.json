@@ -12,11 +12,11 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/inter": "^5.3.0",
-    "@lucide/astro": "^1.87.0",
+    "@lucide/astro": "^1.88.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
     "mermaid": "^12.4.1",
-    "pdfmake": "^0.3.15",
+    "pdfmake": "^0.3.16",
     "satori": "^0.64.3",
     "sharp": "^0.35.6"
   },
