@@ -116,6 +116,11 @@ export default defineConfig({
     optimizeDeps: {
       include: ['mermaid'],
     },
+    build: {
+      // The only chunks over 500 kB are mermaid's (elk ~1.5 MB, core, parser,
+      // cytoscape), loaded lazily by Mermaid.astro on the two posts with diagrams.
+      chunkSizeWarningLimit: 1600,
+    },
   },
   integrations: [
     mdx(),

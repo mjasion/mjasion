@@ -471,9 +471,18 @@ export const GET: APIRoute = async ({ props }) => {
 
 // Renders a satori layout to a 1200x630 PNG, going through the disk cache.
 // Profile photo and fonts are global — invalidate those via CACHE_VERSION.
+// Renderer versions are part of the key, so a satori / resvg upgrade re-renders
+// every image instead of serving PNGs laid out by the old engine.
+const RENDERER_VERSIONS = ['satori', '@resvg/resvg-js']
+  .map((pkg) => {
+    const pkgJson = resolve(process.cwd(), 'node_modules', pkg, 'package.json');
+    return `${pkg}@${JSON.parse(readFileSync(pkgJson, 'utf8')).version}`;
+  })
+  .join(',');
+
 async function renderCached(cacheInput: string, buildLayout: () => object): Promise<Response> {
   const cacheKey = createHash('sha256')
-    .update(`${CACHE_VERSION}\0${cacheInput}`)
+    .update(`${CACHE_VERSION}\0${RENDERER_VERSIONS}\0${cacheInput}`)
     .digest('hex');
   const cachePath = join(OG_CACHE_DIR, `${cacheKey}.png`);
 

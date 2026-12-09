@@ -15,7 +15,15 @@ name: pnpm upgrade
 on:
   schedule:
     # Off the full hour: GitHub delays (or drops) schedule events most at :00.
-    - cron: '23 0 */3 * *' # 09:23 UTC = 11:23 Warsaw (CEST), 10:23 in winter (CET)
+    # Day-of-month */3 runs on days 1,4,…,28,31, so month ends get uneven gaps
+    # (31st + 1st back to back); fine for a dependency sweep.
+    - cron: '23 0 */3 * *' # 00:23 UTC = 01:23 Warsaw (CET), 02:23 in summer (CEST)
+  # Runs only every few days, so rebuild the branch as soon as main's dependency
+  # files move (Renovate node/pnpm or major PRs, manual bumps) instead of leaving
+  # the open PR conflicting on the lockfile until the next scheduled run.
+  push:
+    branches: [main]
+    paths: [package.json, pnpm-lock.yaml]
   workflow_dispatch:
 
 concurrency:
@@ -40,7 +48,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
@@ -49,7 +57,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: 'pnpm'
@@ -78,7 +86,7 @@ jobs:
 
       - name: Upload patch
         if: steps.diff.outputs.changed == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: upgrade-patch
           path: ${{ runner.temp }}/upgrade.patch
@@ -111,7 +119,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
@@ -119,7 +127,7 @@ jobs:
 
       - name: Download patch
         if: needs.update.outputs.changed == 'true'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: upgrade-patch
           path: ${{ runner.temp }}/patch
@@ -180,7 +188,7 @@ jobs:
           [ -n "$bumps" ] || bumps='_Only transitive dependencies (lockfile)._'
 
           body=$(cat <<EOF
-          Minor + patch bumps (\`pnpm update\` + \`.github/scripts/bump-minor.mjs\`) on top of \`$(git rev-parse --short origin/main)\`. Rebuilt from main daily; [run]($RUN_URL).
+          Minor + patch bumps (\`pnpm update\` + \`.github/scripts/bump-minor.mjs\`) on top of \`$(git rev-parse --short origin/main)\`. Rebuilt from main on every run; [run]($RUN_URL).
 
           $(icon "$TYPECHECK") typecheck · $(icon "$BUILD") build
 
