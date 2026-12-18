@@ -17,7 +17,7 @@
     "astro": "^7.5.1",
     "mermaid": "^12.4.1",
     "pdfmake": "^0.3.16",
-    "satori": "^0.64.3",
+    "satori": "^0.65.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
