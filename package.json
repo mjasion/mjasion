@@ -15,7 +15,7 @@
     "@lucide/astro": "^1.94.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.2",
-    "mermaid": "^12.4.1",
+    "mermaid": "^13.0.0",
     "pdfmake": "^0.3.16",
     "satori": "^0.67.1",
     "sharp": "^0.35.6"
