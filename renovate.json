@@ -1,53 +1,22 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "local>mjasion/renovate-base:node"
   ],
   "schedule": [
     "on Friday"
   ],
-  "rebaseWhen": "conflicted",
-  "prConcurrentLimit": 0,
   "minimumReleaseAge": "3 days",
-  "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "enabled": true,
-    "minimumReleaseAge": null,
-    "schedule": [],
-    "prCreation": "immediate"
+    "automerge": false
   },
-  "configMigration": true,
   "packageRules": [
     {
-      "description": "Astro and its integrations; the Shiki transformers must match the Shiki Astro bundles",
-      "groupName": "astro",
-      "matchPackageNames": ["astro", "@astrojs/**", "@shikijs/**"]
-    },
-    {
-      "description": "Tailwind CSS, its Vite plugin and the typography plugin",
-      "groupName": "tailwindcss",
-      "matchPackageNames": ["tailwindcss", "@tailwindcss/**"]
-    },
-    {
-      "description": "OG image pipeline: satori lays out, resvg renders, Inter is the font",
-      "groupName": "og-image",
-      "matchPackageNames": ["satori", "@resvg/resvg-js", "@fontsource/inter"]
-    },
-    {
-      "description": "CV PDF: pdfmake with its types",
-      "groupName": "pdfmake",
-      "matchPackageNames": ["pdfmake", "@types/pdfmake"]
-    },
-    {
-      "description": "One PR for every GitHub Action (versions and pinned digests)",
-      "groupName": "github-actions",
-      "matchManagers": ["github-actions"]
-    },
-    {
-      "description": "Node.js and pnpm (packageManager, .node-version) in one PR",
-      "groupName": "node and pnpm",
-      "matchDepNames": ["node", "pnpm"]
+      "description": "No PR checks in this repository and main deploys to production, so nothing is automerged",
+      "matchPackageNames": ["*"],
+      "automerge": false,
+      "labels": ["renovate"]
     }
   ]
 }
